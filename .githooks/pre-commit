@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd /Users/damariushayes/src/artex-public
+./scripts/ci_boundary_check.sh
+if [ -n "${ARTEX_KERNEL_BRIDGE_PY:-}" ] && [ -f "${ARTEX_KERNEL_BRIDGE_PY}" ]; then
+  python3 ./scripts/verify_uds_contract.py --go-const plugin/worker.go --py-adapter "${ARTEX_KERNEL_BRIDGE_PY}"
+else
+  python3 ./scripts/verify_uds_contract.py --go-const plugin/worker.go
+fi
